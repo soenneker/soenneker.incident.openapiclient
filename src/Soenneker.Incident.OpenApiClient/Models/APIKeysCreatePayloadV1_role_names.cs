@@ -168,6 +168,10 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Policy_findings_manage,
         #pragma warning restore CS1591
+        [EnumMember(Value = "private_policies_editor")]
+        #pragma warning disable CS1591
+        Private_policies_editor,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pay_reports_viewer")]
         #pragma warning disable CS1591
         Pay_reports_viewer,
