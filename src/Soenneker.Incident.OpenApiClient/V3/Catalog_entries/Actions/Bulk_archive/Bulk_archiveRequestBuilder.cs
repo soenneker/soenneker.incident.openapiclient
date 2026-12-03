@@ -34,13 +34,14 @@ namespace Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_archi
         {
         }
         /// <summary>
-        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -67,6 +68,7 @@ namespace Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_archi
             {
                 { "400", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -82,7 +84,7 @@ namespace Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_archi
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,12 +34,13 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
         {
         }
         /// <summary>
-        /// Archives a catalog entry.
+        /// Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -66,6 +67,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
             {
                 { "400", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -88,6 +90,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -114,6 +117,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
             {
                 { "400", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -137,6 +141,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -164,6 +169,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
             {
                 { "400", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -179,7 +185,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Catalog_entries.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.CatalogUpdateEntryResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.CatalogUpdateEntryResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archives a catalog entry.
+        /// Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -19,6 +19,10 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Resource_forbidden,
         #pragma warning restore CS1591
+        [EnumMember(Value = "payment_required")]
+        #pragma warning disable CS1591
+        Payment_required,
+        #pragma warning restore CS1591
         [EnumMember(Value = "not_found")]
         #pragma warning disable CS1591
         Not_found,
