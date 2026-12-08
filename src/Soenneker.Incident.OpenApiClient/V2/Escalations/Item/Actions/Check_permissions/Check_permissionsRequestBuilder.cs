@@ -34,7 +34,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_per
         {
         }
         /// <summary>
-        /// Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/check_permissions&lt;/code&gt; instead.Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -54,6 +54,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_per
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsResultV2?> PostAsync(global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -85,11 +86,12 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_per
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/check_permissions&lt;/code&gt; instead.Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Incident.OpenApiClient.Models.EscalationsCheckEscalationPermissionsPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -111,6 +113,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_per
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_permissions.Check_permissionsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_permissions.Check_permissionsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_permissions.Check_permissionsRequestBuilder(rawUrl, RequestAdapter);

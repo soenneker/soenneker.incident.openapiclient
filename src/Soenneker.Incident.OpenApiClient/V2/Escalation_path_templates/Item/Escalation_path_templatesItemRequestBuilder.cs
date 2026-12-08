@@ -34,7 +34,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
         {
         }
         /// <summary>
-        /// Archives a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/escalation_path_templates/{id}&lt;/code&gt; instead.Archives a particular escalation path template.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -52,6 +52,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,7 +83,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Show a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates/{id}&lt;/code&gt; instead. Returns a 409 for a template that branches on escalation urgency.Show a particular escalation path template.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesShowResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -101,6 +102,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesShowResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -131,7 +133,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesShowResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesShowResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;PUT /v3/escalation_path_templates/{id}&lt;/code&gt; instead.Update a particular escalation path template.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdateResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -151,6 +153,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdateResultV2?> PutAsync(global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -182,10 +185,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdateResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archives a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/escalation_path_templates/{id}&lt;/code&gt; instead.Archives a particular escalation path template.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -201,10 +205,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Show a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates/{id}&lt;/code&gt; instead. Returns a 409 for a template that branches on escalation urgency.Show a particular escalation path template.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -220,11 +225,12 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update a particular escalation path template.
+        /// Deprecated: use &lt;code&gt;PUT /v3/escalation_path_templates/{id}&lt;/code&gt; instead.Update a particular escalation path template.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesUpdatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -246,6 +252,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item.Escalation_path_templatesItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item.Escalation_path_templatesItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Item.Escalation_path_templatesItemRequestBuilder(rawUrl, RequestAdapter);

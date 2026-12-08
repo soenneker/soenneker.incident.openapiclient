@@ -21,6 +21,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         /// <summary>Gets an item from the Soenneker.Incident.OpenApiClient.v2.escalation_paths.item collection</summary>
         /// <param name="position">Unique identifier for this escalation path.</param>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Item.Escalation_pathsItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Item.Escalation_pathsItemRequestBuilder this[string position]
         {
             get
@@ -47,7 +48,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         {
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,6 +67,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsListResultV2?> GetAsync(Action<RequestConfiguration<global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder.Escalation_pathsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +98,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsListResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsListResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalation_paths&lt;/code&gt; instead.Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -116,6 +118,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2?> PostAsync(global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -147,10 +150,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder.Escalation_pathsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -166,11 +170,12 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
             return requestInfo;
         }
         /// <summary>
-        /// Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalation_paths&lt;/code&gt; instead.Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -192,12 +197,13 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Escalation_pathsRequestBuilderGetQueryParameters 

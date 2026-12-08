@@ -19,21 +19,25 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions
     public partial class ActionsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The cancel property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The check_permissions property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_permissions.Check_permissionsRequestBuilder Check_permissions
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Check_permissions.Check_permissionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The reassign property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Reassign.ReassignRequestBuilder Reassign
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Reassign.ReassignRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The respond property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Respond.RespondRequestBuilder Respond
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Actions.Respond.RespondRequestBuilder(PathParameters, RequestAdapter);

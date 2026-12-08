@@ -122,6 +122,7 @@ namespace Soenneker.Incident.OpenApiClient.V2
             get => new global::Soenneker.Incident.OpenApiClient.V2.Announcement_templates.Announcement_templatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The call_routes property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Call_routesRequestBuilder Call_routes
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Call_routesRequestBuilder(PathParameters, RequestAdapter);
@@ -160,16 +161,19 @@ namespace Soenneker.Incident.OpenApiClient.V2
             get => new global::Soenneker.Incident.OpenApiClient.V2.Custom_fields.Custom_fieldsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The escalation_path_templates property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Escalation_path_templatesRequestBuilder Escalation_path_templates
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Escalation_path_templatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The escalation_paths property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder Escalation_paths
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The escalations property</summary>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.EscalationsRequestBuilder Escalations
         {
             get => new global::Soenneker.Incident.OpenApiClient.V2.Escalations.EscalationsRequestBuilder(PathParameters, RequestAdapter);

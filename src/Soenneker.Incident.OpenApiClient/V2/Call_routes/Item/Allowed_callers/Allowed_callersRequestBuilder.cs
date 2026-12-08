@@ -21,6 +21,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
         /// <summary>Gets an item from the Soenneker.Incident.OpenApiClient.v2.call_routes.item.allowed_callers.item collection</summary>
         /// <param name="position">The allowed caller&apos;s ID</param>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers.Item.Allowed_callersItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers.Item.Allowed_callersItemRequestBuilder this[string position]
         {
             get
@@ -47,7 +48,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
         {
         }
         /// <summary>
-        /// List the numbers allowed to call a route.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.List the numbers allowed to call a route.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.CallRoutesListAllowedCallersResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,6 +67,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.CallRoutesListAllowedCallersResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +98,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.CallRoutesListAllowedCallersResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.CallRoutesListAllowedCallersResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Allow a number to call this route.
+        /// Deprecated: use &lt;code&gt;POST /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.Allow a number to call this route.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -116,6 +118,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerResultV2?> PostAsync(global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -147,10 +150,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the numbers allowed to call a route.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.List the numbers allowed to call a route.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -166,11 +170,12 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
             return requestInfo;
         }
         /// <summary>
-        /// Allow a number to call this route.
+        /// Deprecated: use &lt;code&gt;POST /v3/call_routes/{call_route_id}/allowed_callers&lt;/code&gt; instead.Allow a number to call this route.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Incident.OpenApiClient.Models.CallRoutesCreateAllowedCallerPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -192,6 +197,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers.Allowed_callersRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers.Allowed_callersRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Incident.OpenApiClient.V2.Call_routes.Item.Allowed_callers.Allowed_callersRequestBuilder(rawUrl, RequestAdapter);

@@ -6,9 +6,13 @@ using Soenneker.Incident.OpenApiClient.V3.Actions;
 using Soenneker.Incident.OpenApiClient.V3.Alert_grouping_preferences;
 using Soenneker.Incident.OpenApiClient.V3.Alert_routes;
 using Soenneker.Incident.OpenApiClient.V3.Alert_rules;
+using Soenneker.Incident.OpenApiClient.V3.Call_routes;
 using Soenneker.Incident.OpenApiClient.V3.Catalog_entries;
 using Soenneker.Incident.OpenApiClient.V3.Catalog_resources;
 using Soenneker.Incident.OpenApiClient.V3.Catalog_types;
+using Soenneker.Incident.OpenApiClient.V3.Escalation_path_templates;
+using Soenneker.Incident.OpenApiClient.V3.Escalation_paths;
+using Soenneker.Incident.OpenApiClient.V3.Escalations;
 using Soenneker.Incident.OpenApiClient.V3.Follow_ups;
 using Soenneker.Incident.OpenApiClient.V3.Incident_forms;
 using Soenneker.Incident.OpenApiClient.V3.Team_grouping_preferences;
@@ -45,6 +49,11 @@ namespace Soenneker.Incident.OpenApiClient.V3
         {
             get => new global::Soenneker.Incident.OpenApiClient.V3.Alert_rules.Alert_rulesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The call_routes property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V3.Call_routes.Call_routesRequestBuilder Call_routes
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V3.Call_routes.Call_routesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The catalog_entries property</summary>
         public global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Catalog_entriesRequestBuilder Catalog_entries
         {
@@ -59,6 +68,21 @@ namespace Soenneker.Incident.OpenApiClient.V3
         public global::Soenneker.Incident.OpenApiClient.V3.Catalog_types.Catalog_typesRequestBuilder Catalog_types
         {
             get => new global::Soenneker.Incident.OpenApiClient.V3.Catalog_types.Catalog_typesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalation_path_templates property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V3.Escalation_path_templates.Escalation_path_templatesRequestBuilder Escalation_path_templates
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V3.Escalation_path_templates.Escalation_path_templatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalation_paths property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V3.Escalation_paths.Escalation_pathsRequestBuilder Escalation_paths
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V3.Escalation_paths.Escalation_pathsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalations property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V3.Escalations.EscalationsRequestBuilder Escalations
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V3.Escalations.EscalationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The follow_ups property</summary>
         public global::Soenneker.Incident.OpenApiClient.V3.Follow_ups.Follow_upsRequestBuilder Follow_ups

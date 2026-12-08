@@ -40,7 +40,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item
         {
         }
         /// <summary>
-        /// Show a specific escalation.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalations/{id}&lt;/code&gt; instead.Show a specific escalation.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationsShowResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,6 +59,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Incident.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Incident.OpenApiClient.Models.EscalationsShowResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -89,10 +90,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationsShowResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationsShowResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Show a specific escalation.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalations/{id}&lt;/code&gt; instead.Show a specific escalation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -112,6 +114,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalations.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Escalation_ItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Escalation_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalations.Item.Escalation_ItemRequestBuilder(rawUrl, RequestAdapter);
