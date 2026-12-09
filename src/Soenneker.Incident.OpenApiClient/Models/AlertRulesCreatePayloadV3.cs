@@ -14,13 +14,13 @@ namespace Soenneker.Incident.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blocks of rules, in order. Every block runs for an alert.</summary>
+        /// <summary>The blocks of rules, in order. Every enabled block runs for an alert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockV3>? Blocks { get; set; }
+        public List<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockPayloadV3>? Blocks { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockV3> Blocks { get; set; }
+        public List<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockPayloadV3> Blocks { get; set; }
 #endif
         /// <summary>Expressions the blocks&apos; conditions and actions reference. Omit it when the rules use none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,7 +73,7 @@ namespace Soenneker.Incident.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "blocks", n => { Blocks = n.GetCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockV3>(global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockV3.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "blocks", n => { Blocks = n.GetCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockPayloadV3>(global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockPayloadV3.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "expressions", n => { Expressions = n.GetCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.ExpressionPayloadV3>(global::Soenneker.Incident.OpenApiClient.Models.ExpressionPayloadV3.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.Incident.OpenApiClient.Models.AlertRulesCreatePayloadV3_kind>(); } },
                 { "message_template", n => { MessageTemplate = n.GetObjectValue<global::Soenneker.Incident.OpenApiClient.Models.EngineParamBindingPayloadV3>(global::Soenneker.Incident.OpenApiClient.Models.EngineParamBindingPayloadV3.CreateFromDiscriminatorValue); } },
@@ -87,7 +87,7 @@ namespace Soenneker.Incident.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockV3>("blocks", Blocks);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.AlertRuleBlockPayloadV3>("blocks", Blocks);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Incident.OpenApiClient.Models.ExpressionPayloadV3>("expressions", Expressions);
             writer.WriteEnumValue<global::Soenneker.Incident.OpenApiClient.Models.AlertRulesCreatePayloadV3_kind>("kind", Kind);
             writer.WriteObjectValue<global::Soenneker.Incident.OpenApiClient.Models.EngineParamBindingPayloadV3>("message_template", MessageTemplate);

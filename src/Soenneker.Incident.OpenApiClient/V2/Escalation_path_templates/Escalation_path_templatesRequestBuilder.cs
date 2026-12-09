@@ -48,7 +48,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates
         {
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Returns a 409 if any template branches on escalation urgency.List active escalation path templates.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Leaves out any template that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; to see every template.List active escalation path templates.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -150,7 +150,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesCreateResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathTemplatesCreateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Returns a 409 if any template branches on escalation urgency.List active escalation path templates.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Leaves out any template that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; to see every template.List active escalation path templates.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -203,7 +203,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalation_path_templates.Escalation_path_templatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Returns a 409 if any template branches on escalation urgency.List active escalation path templates.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; instead. Leaves out any template that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_path_templates&lt;/code&gt; to see every template.List active escalation path templates.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Escalation_path_templatesRequestBuilderGetQueryParameters 

@@ -48,7 +48,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
         {
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -150,7 +150,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
             return await RequestAdapter.SendAsync<global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2>(requestInfo, global::Soenneker.Incident.OpenApiClient.Models.EscalationPathsCreateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -203,7 +203,7 @@ namespace Soenneker.Incident.OpenApiClient.V2.Escalation_paths
             return new global::Soenneker.Incident.OpenApiClient.V2.Escalation_paths.Escalation_pathsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Escalation_pathsRequestBuilderGetQueryParameters 
