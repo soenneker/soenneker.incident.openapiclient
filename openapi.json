@@ -112,7 +112,9 @@
               "user_sessions_revoke",
               "users_viewer",
               "access_control_manage",
-              "audit_logs_viewer"
+              "audit_logs_viewer",
+              "incident_alerts_link",
+              "post_incident_tasks_editor"
             ],
             "example": "viewer",
             "type": "string",
@@ -394,7 +396,9 @@
                 "user_sessions_revoke",
                 "users_viewer",
                 "access_control_manage",
-                "audit_logs_viewer"
+                "audit_logs_viewer",
+                "incident_alerts_link",
+                "post_incident_tasks_editor"
               ],
               "example": "viewer",
               "type": "string"
@@ -830,7 +834,9 @@
                 "user_sessions_revoke",
                 "users_viewer",
                 "access_control_manage",
-                "audit_logs_viewer"
+                "audit_logs_viewer",
+                "incident_alerts_link",
+                "post_incident_tasks_editor"
               ],
               "example": "viewer",
               "type": "string"
@@ -32869,6 +32875,29 @@
         ],
         "type": "object"
       },
+      "AuditLogCreditTermsAcceptedMetadataV2": {
+        "example": {
+          "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
+          "on_demand_rate": "1.00 USD"
+        },
+        "properties": {
+          "accepted_by_user_id": {
+            "description": "The ID of the user who accepted the terms",
+            "example": "01JV9EMFCFRGCFVNDWTBKT2EBR",
+            "type": "string"
+          },
+          "on_demand_rate": {
+            "description": "The on-demand rate per credit shown when the terms were accepted",
+            "example": "1.00 USD",
+            "type": "string"
+          }
+        },
+        "required": [
+          "on_demand_rate",
+          "accepted_by_user_id"
+        ],
+        "type": "object"
+      },
       "AuditLogEmailOtpLoginSettingUpdatedMetadataV2": {
         "example": {
           "enabled": "true"
@@ -33750,6 +33779,25 @@
         },
         "type": "object"
       },
+      "AuditLogMicrosoftEntraTenantUnlinkedMetadataV2": {
+        "example": {
+          "tenant_domain": "acme.com",
+          "tenant_id": "f339c180-eee9-4e7d-95eb-d19a69b9a922"
+        },
+        "properties": {
+          "tenant_domain": {
+            "description": "The email domain that was recorded for the tenant when it was linked",
+            "example": "acme.com",
+            "type": "string"
+          },
+          "tenant_id": {
+            "description": "The Microsoft Entra tenant that was unlinked",
+            "example": "f339c180-eee9-4e7d-95eb-d19a69b9a922",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "AuditLogMobileIntuneEnabledSettingUpdatedMetadataV2": {
         "example": {
           "enabled": "true"
@@ -34567,6 +34615,61 @@
         },
         "type": "object"
       },
+      "AuditLogStatusPageApprovalRuleUpdatedMetadataV2V2": {
+        "example": {
+          "approvers": "Priya Shah, Comms, Primary on-call",
+          "bypass_enabled": "true",
+          "bypassers": "Incident Lead, Primary on-call",
+          "dismiss_approvals_on_edit": "true",
+          "enabled": "true",
+          "exclude_authors": "true",
+          "require_approval_for_notices": "true",
+          "required_approvals": "2"
+        },
+        "properties": {
+          "approvers": {
+            "description": "Who can approve an update: the users, teams, schedules and incident roles chosen, separated by commas, with the names they had then",
+            "example": "Priya Shah, Comms, Primary on-call",
+            "type": "string"
+          },
+          "bypass_enabled": {
+            "description": "Whether some people can publish an update without enough approvals",
+            "example": "true",
+            "type": "string"
+          },
+          "bypassers": {
+            "description": "Who can publish an update without enough approvals: the users, teams, schedules and incident roles chosen, separated by commas, with the names they had then. They're kept while bypass_enabled is false, for when it's turned back on",
+            "example": "Incident Lead, Primary on-call",
+            "type": "string"
+          },
+          "dismiss_approvals_on_edit": {
+            "description": "Whether editing an update removes the approvals it already has",
+            "example": "true",
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether updates to the status page need approval after the change",
+            "example": "true",
+            "type": "string"
+          },
+          "exclude_authors": {
+            "description": "Whether the people who wrote an update are stopped from approving it",
+            "example": "true",
+            "type": "string"
+          },
+          "require_approval_for_notices": {
+            "description": "Whether notices need approval. When false, notices are published without approval and incidents still need it",
+            "example": "true",
+            "type": "string"
+          },
+          "required_approvals": {
+            "description": "How many approvals an update needs before it can be published",
+            "example": "2",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "AuditLogStatusPageIncidentUpdateApprovalBypassedMetadataV2": {
         "example": {
           "allowed_as_kind": "schedule",
@@ -34712,7 +34815,8 @@
               "workflow",
               "activity_log",
               "timeline_item",
-              "on_call_upsell_request"
+              "on_call_upsell_request",
+              "credit_terms_acceptance"
             ],
             "example": "user",
             "type": "string"
@@ -42130,6 +42234,89 @@
           "actor",
           "targets",
           "context"
+        ],
+        "type": "object"
+      },
+      "AuditLogsCreditTermsAcceptedV1": {
+        "example": {
+          "action": "credit_terms.accepted",
+          "actor": {
+            "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+            "metadata": {
+              "user_base_role_slug": "admin",
+              "user_custom_role_slugs": "engineering,security"
+            },
+            "name": "John Doe",
+            "type": "user"
+          },
+          "context": {
+            "location": "1.2.3.4",
+            "user_agent": "Chrome/91.0.4472.114"
+          },
+          "metadata": {
+            "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
+            "on_demand_rate": "1.00 USD"
+          },
+          "occurred_at": "2021-08-17T13:28:57.801578Z",
+          "targets": [
+            {
+              "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+              "name": "Credit terms",
+              "type": "credit_terms_acceptance"
+            }
+          ],
+          "version": 1
+        },
+        "properties": {
+          "action": {
+            "description": "The type of log entry that this is",
+            "example": "credit_terms.accepted",
+            "type": "string"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/AuditLogActorV2"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AuditLogEntryContextV2"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AuditLogCreditTermsAcceptedMetadataV2"
+          },
+          "occurred_at": {
+            "description": "When the entry occurred",
+            "example": "2021-08-17T13:28:57.801578Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "targets": {
+            "description": "The custom field that was created",
+            "example": [
+              {
+                "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                "name": "Credit terms",
+                "type": "credit_terms_acceptance"
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AuditLogTargetV2"
+            },
+            "type": "array"
+          },
+          "version": {
+            "description": "Which version the event is",
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "occurred_at",
+          "version",
+          "actor",
+          "targets",
+          "context",
+          "metadata"
         ],
         "type": "object"
       },
@@ -54050,6 +54237,89 @@
           "version": {
             "description": "Which version the event is",
             "example": 2,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "occurred_at",
+          "version",
+          "actor",
+          "targets",
+          "context",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "AuditLogsMicrosoftEntraTenantUnlinkedV1": {
+        "example": {
+          "action": "microsoft_entra_tenant.unlinked",
+          "actor": {
+            "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+            "metadata": {
+              "user_base_role_slug": "admin",
+              "user_custom_role_slugs": "engineering,security"
+            },
+            "name": "John Doe",
+            "type": "user"
+          },
+          "context": {
+            "location": "1.2.3.4",
+            "user_agent": "Chrome/91.0.4472.114"
+          },
+          "metadata": {
+            "tenant_domain": "acme.com",
+            "tenant_id": "f339c180-eee9-4e7d-95eb-d19a69b9a922"
+          },
+          "occurred_at": "2021-08-17T13:28:57.801578Z",
+          "targets": [
+            {
+              "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+              "name": "Organisation",
+              "type": "organisation"
+            }
+          ],
+          "version": 1
+        },
+        "properties": {
+          "action": {
+            "description": "The type of log entry that this is",
+            "example": "microsoft_entra_tenant.unlinked",
+            "type": "string"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/AuditLogActorV2"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AuditLogEntryContextV2"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AuditLogMicrosoftEntraTenantUnlinkedMetadataV2"
+          },
+          "occurred_at": {
+            "description": "When the entry occurred",
+            "example": "2021-08-17T13:28:57.801578Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "targets": {
+            "description": "The custom field that was created",
+            "example": [
+              {
+                "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                "name": "Organisation",
+                "type": "organisation"
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AuditLogTargetV2"
+            },
+            "type": "array"
+          },
+          "version": {
+            "description": "Which version the event is",
+            "example": 1,
             "format": "int64",
             "type": "integer"
           }
@@ -67496,6 +67766,105 @@
           "version": {
             "description": "Which version the event is",
             "example": 1,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "occurred_at",
+          "version",
+          "actor",
+          "targets",
+          "context",
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "AuditLogsStatusPageApprovalRuleUpdatedV2": {
+        "example": {
+          "action": "status_page_approval_rule.updated",
+          "actor": {
+            "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+            "metadata": {
+              "user_base_role_slug": "admin",
+              "user_custom_role_slugs": "engineering,security"
+            },
+            "name": "John Doe",
+            "type": "user"
+          },
+          "context": {
+            "location": "1.2.3.4",
+            "user_agent": "Chrome/91.0.4472.114"
+          },
+          "metadata": {
+            "approvers": "Priya Shah, Comms, Primary on-call",
+            "bypass_enabled": "true",
+            "bypassers": "Incident Lead, Primary on-call",
+            "dismiss_approvals_on_edit": "true",
+            "enabled": "true",
+            "exclude_authors": "true",
+            "require_approval_for_notices": "true",
+            "required_approvals": "2"
+          },
+          "occurred_at": "2021-08-17T13:28:57.801578Z",
+          "targets": [
+            {
+              "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+              "name": "Approvals for Public Page",
+              "type": "status_page_approval_rule"
+            },
+            {
+              "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+              "name": "Public Page",
+              "type": "status_page"
+            }
+          ],
+          "version": 2
+        },
+        "properties": {
+          "action": {
+            "description": "The type of log entry that this is",
+            "example": "status_page_approval_rule.updated",
+            "type": "string"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/AuditLogActorV2"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AuditLogEntryContextV2"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AuditLogStatusPageApprovalRuleUpdatedMetadataV2V2"
+          },
+          "occurred_at": {
+            "description": "When the entry occurred",
+            "example": "2021-08-17T13:28:57.801578Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "targets": {
+            "description": "The custom field that was created",
+            "example": [
+              {
+                "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                "name": "Approvals for Public Page",
+                "type": "status_page_approval_rule"
+              },
+              {
+                "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                "name": "Public Page",
+                "type": "status_page"
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AuditLogTargetV2"
+            },
+            "type": "array"
+          },
+          "version": {
+            "description": "Which version the event is",
+            "example": 2,
             "format": "int64",
             "type": "integer"
           }
@@ -110817,7 +111186,9 @@
                 "user_sessions_revoke",
                 "users_viewer",
                 "access_control_manage",
-                "audit_logs_viewer"
+                "audit_logs_viewer",
+                "incident_alerts_link",
+                "post_incident_tasks_editor"
               ],
               "example": "viewer",
               "type": "string",
@@ -152552,6 +152923,56 @@
         ],
         "type": "object"
       },
+      "WorkflowFailureNotificationConfigV2": {
+        "example": {
+          "chat_channel_ids": [
+            "C02AW36C1M5"
+          ],
+          "email_addresses": [
+            "ops@example.com"
+          ],
+          "notify_admins_and_owners": true,
+          "use_organization_defaults": false
+        },
+        "properties": {
+          "chat_channel_ids": {
+            "description": "Slack channel IDs to post to, up to 10. An empty list posts to no channel.",
+            "example": [
+              "C02AW36C1M5"
+            ],
+            "items": {
+              "example": "abc123",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "email_addresses": {
+            "description": "Email addresses to notify, up to 20",
+            "example": [
+              "ops@example.com"
+            ],
+            "items": {
+              "example": "abc123",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "notify_admins_and_owners": {
+            "description": "Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.",
+            "example": true,
+            "type": "boolean"
+          },
+          "use_organization_defaults": {
+            "description": "If true, the workflow posts to your organization's default failure notification channel and emails every admin and owner, and we ignore the other fields. If false, the other fields replace those defaults.",
+            "example": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "use_organization_defaults"
+        ],
+        "type": "object"
+      },
       "WorkflowFormFieldPayloadV2": {
         "example": {
           "array": true,
@@ -153911,6 +154332,16 @@
               "root_reference": "incident.status"
             }
           ],
+          "failure_notification_config": {
+            "chat_channel_ids": [
+              "C02AW36C1M5"
+            ],
+            "email_addresses": [
+              "ops@example.com"
+            ],
+            "notify_admins_and_owners": true,
+            "use_organization_defaults": false
+          },
           "folder": "My folder 01",
           "form_fields": [
             {
@@ -154189,6 +154620,9 @@
             },
             "type": "array"
           },
+          "failure_notification_config": {
+            "$ref": "#/components/schemas/WorkflowFailureNotificationConfigV2"
+          },
           "folder": {
             "description": "Folder to display the workflow in",
             "example": "My folder 01",
@@ -154362,6 +154796,7 @@
         },
         "required": [
           "include_private_incidents",
+          "failure_notification_config",
           "id",
           "name",
           "trigger",
@@ -154532,6 +154967,16 @@
               "root_reference": "incident.status"
             }
           ],
+          "failure_notification_config": {
+            "chat_channel_ids": [
+              "C02AW36C1M5"
+            ],
+            "email_addresses": [
+              "ops@example.com"
+            ],
+            "notify_admins_and_owners": true,
+            "use_organization_defaults": false
+          },
           "folder": "My folder 01",
           "form_fields": [
             {
@@ -154768,6 +155213,9 @@
               "$ref": "#/components/schemas/ExpressionPayloadV2"
             },
             "type": "array"
+          },
+          "failure_notification_config": {
+            "$ref": "#/components/schemas/WorkflowFailureNotificationConfigV2"
           },
           "folder": {
             "description": "Folder to display the workflow in",
@@ -155124,6 +155572,16 @@
                 "root_reference": "incident.status"
               }
             ],
+            "failure_notification_config": {
+              "chat_channel_ids": [
+                "C02AW36C1M5"
+              ],
+              "email_addresses": [
+                "ops@example.com"
+              ],
+              "notify_admins_and_owners": true,
+              "use_organization_defaults": false
+            },
             "folder": "My folder 01",
             "form_fields": [
               {
@@ -155869,6 +156327,16 @@
                 "root_reference": "incident.status"
               }
             ],
+            "failure_notification_config": {
+              "chat_channel_ids": [
+                "C02AW36C1M5"
+              ],
+              "email_addresses": [
+                "ops@example.com"
+              ],
+              "notify_admins_and_owners": true,
+              "use_organization_defaults": false
+            },
             "folder": "My folder 01",
             "form_fields": [
               {
@@ -156103,6 +156571,16 @@
               "root_reference": "incident.status"
             }
           ],
+          "failure_notification_config": {
+            "chat_channel_ids": [
+              "C02AW36C1M5"
+            ],
+            "email_addresses": [
+              "ops@example.com"
+            ],
+            "notify_admins_and_owners": true,
+            "use_organization_defaults": false
+          },
           "folder": "My folder 01",
           "form_fields": [
             {
@@ -156339,6 +156817,9 @@
               "$ref": "#/components/schemas/ExpressionPayloadV2"
             },
             "type": "array"
+          },
+          "failure_notification_config": {
+            "$ref": "#/components/schemas/WorkflowFailureNotificationConfigV2"
           },
           "folder": {
             "description": "Folder to display the workflow in",
@@ -156694,6 +157175,16 @@
                 "root_reference": "incident.status"
               }
             ],
+            "failure_notification_config": {
+              "chat_channel_ids": [
+                "C02AW36C1M5"
+              ],
+              "email_addresses": [
+                "ops@example.com"
+              ],
+              "notify_admins_and_owners": true,
+              "use_organization_defaults": false
+            },
             "folder": "My folder 01",
             "form_fields": [
               {
@@ -237531,6 +238022,16 @@
                     "root_reference": "incident.status"
                   }
                 ],
+                "failure_notification_config": {
+                  "chat_channel_ids": [
+                    "C02AW36C1M5"
+                  ],
+                  "email_addresses": [
+                    "ops@example.com"
+                  ],
+                  "notify_admins_and_owners": true,
+                  "use_organization_defaults": false
+                },
                 "folder": "My folder 01",
                 "form_fields": [
                   {
@@ -237789,6 +238290,16 @@
                         "root_reference": "incident.status"
                       }
                     ],
+                    "failure_notification_config": {
+                      "chat_channel_ids": [
+                        "C02AW36C1M5"
+                      ],
+                      "email_addresses": [
+                        "ops@example.com"
+                      ],
+                      "notify_admins_and_owners": true,
+                      "use_organization_defaults": false
+                    },
                     "folder": "My folder 01",
                     "form_fields": [
                       {
@@ -238426,6 +238937,16 @@
                         "root_reference": "incident.status"
                       }
                     ],
+                    "failure_notification_config": {
+                      "chat_channel_ids": [
+                        "C02AW36C1M5"
+                      ],
+                      "email_addresses": [
+                        "ops@example.com"
+                      ],
+                      "notify_admins_and_owners": true,
+                      "use_organization_defaults": false
+                    },
                     "folder": "My folder 01",
                     "form_fields": [
                       {
@@ -238833,6 +239354,16 @@
                     "root_reference": "incident.status"
                   }
                 ],
+                "failure_notification_config": {
+                  "chat_channel_ids": [
+                    "C02AW36C1M5"
+                  ],
+                  "email_addresses": [
+                    "ops@example.com"
+                  ],
+                  "notify_admins_and_owners": true,
+                  "use_organization_defaults": false
+                },
                 "folder": "My folder 01",
                 "form_fields": [
                   {
@@ -239091,6 +239622,16 @@
                         "root_reference": "incident.status"
                       }
                     ],
+                    "failure_notification_config": {
+                      "chat_channel_ids": [
+                        "C02AW36C1M5"
+                      ],
+                      "email_addresses": [
+                        "ops@example.com"
+                      ],
+                      "notify_admins_and_owners": true,
+                      "use_organization_defaults": false
+                    },
                     "folder": "My folder 01",
                     "form_fields": [
                       {
@@ -268298,7 +268839,7 @@
       "name": "Telemetry V2"
     },
     {
-      "description": "View users.\n\nUsers all have a single base role, and can be assigned multiple custom roles. They can be managed via your Slack workspace or SAML provider.\n",
+      "description": "View users.\n\nUsers all have a single default access group, and can be assigned multiple custom access groups. They can be managed via your Slack workspace or SAML provider.\n",
       "name": "Users V2"
     },
     {
@@ -272542,6 +273083,56 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/AuditLogsConnectorConfigUpdatedV2"
+                }
+              }
+            },
+            "description": "OK response."
+          }
+        },
+        "tags": [
+          "Audit logs"
+        ]
+      }
+    },
+    "/x-audit-logs/credit_terms.accepted.1": {
+      "get": {
+        "description": "This entry is created whenever a billing admin accepts the credit terms to turn on usage credits.",
+        "operationId": "CreditTermsAcceptedV1",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "action": "credit_terms.accepted",
+                  "actor": {
+                    "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                    "metadata": {
+                      "user_base_role_slug": "admin",
+                      "user_custom_role_slugs": "engineering,security"
+                    },
+                    "name": "John Doe",
+                    "type": "user"
+                  },
+                  "context": {
+                    "location": "1.2.3.4",
+                    "user_agent": "Chrome/91.0.4472.114"
+                  },
+                  "metadata": {
+                    "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
+                    "on_demand_rate": "1.00 USD"
+                  },
+                  "occurred_at": "2021-08-17T13:28:57.801578Z",
+                  "targets": [
+                    {
+                      "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                      "name": "Credit terms",
+                      "type": "credit_terms_acceptance"
+                    }
+                  ],
+                  "version": 1
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogsCreditTermsAcceptedV1"
                 }
               }
             },
@@ -279874,6 +280465,56 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/AuditLogsMicrosoftEntraTenantLinkedV2"
+                }
+              }
+            },
+            "description": "OK response."
+          }
+        },
+        "tags": [
+          "Audit logs"
+        ]
+      }
+    },
+    "/x-audit-logs/microsoft_entra_tenant.unlinked.1": {
+      "get": {
+        "description": "This entry is created when a Microsoft Entra tenant is unlinked from the organisation",
+        "operationId": "MicrosoftEntraTenantUnlinkedV1",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "action": "microsoft_entra_tenant.unlinked",
+                  "actor": {
+                    "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                    "metadata": {
+                      "user_base_role_slug": "admin",
+                      "user_custom_role_slugs": "engineering,security"
+                    },
+                    "name": "John Doe",
+                    "type": "user"
+                  },
+                  "context": {
+                    "location": "1.2.3.4",
+                    "user_agent": "Chrome/91.0.4472.114"
+                  },
+                  "metadata": {
+                    "tenant_domain": "acme.com",
+                    "tenant_id": "f339c180-eee9-4e7d-95eb-d19a69b9a922"
+                  },
+                  "occurred_at": "2021-08-17T13:28:57.801578Z",
+                  "targets": [
+                    {
+                      "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                      "name": "Organisation",
+                      "type": "organisation"
+                    }
+                  ],
+                  "version": 1
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogsMicrosoftEntraTenantUnlinkedV1"
                 }
               }
             },
@@ -288354,6 +288995,67 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/AuditLogsStatusPageApprovalRuleUpdatedV1"
+                }
+              }
+            },
+            "description": "OK response."
+          }
+        },
+        "tags": [
+          "Audit logs"
+        ]
+      }
+    },
+    "/x-audit-logs/status_page_approval_rule.updated.2": {
+      "get": {
+        "description": "This entry is created whenever someone saves the approval settings of a status page",
+        "operationId": "StatusPageApprovalRuleUpdatedV2",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "action": "status_page_approval_rule.updated",
+                  "actor": {
+                    "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                    "metadata": {
+                      "user_base_role_slug": "admin",
+                      "user_custom_role_slugs": "engineering,security"
+                    },
+                    "name": "John Doe",
+                    "type": "user"
+                  },
+                  "context": {
+                    "location": "1.2.3.4",
+                    "user_agent": "Chrome/91.0.4472.114"
+                  },
+                  "metadata": {
+                    "approvers": "Priya Shah, Comms, Primary on-call",
+                    "bypass_enabled": "true",
+                    "bypassers": "Incident Lead, Primary on-call",
+                    "dismiss_approvals_on_edit": "true",
+                    "enabled": "true",
+                    "exclude_authors": "true",
+                    "require_approval_for_notices": "true",
+                    "required_approvals": "2"
+                  },
+                  "occurred_at": "2021-08-17T13:28:57.801578Z",
+                  "targets": [
+                    {
+                      "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                      "name": "Approvals for Public Page",
+                      "type": "status_page_approval_rule"
+                    },
+                    {
+                      "id": "01FCNDV6P870EA6S7TK1DSYDG0",
+                      "name": "Public Page",
+                      "type": "status_page"
+                    }
+                  ],
+                  "version": 2
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogsStatusPageApprovalRuleUpdatedV2"
                 }
               }
             },

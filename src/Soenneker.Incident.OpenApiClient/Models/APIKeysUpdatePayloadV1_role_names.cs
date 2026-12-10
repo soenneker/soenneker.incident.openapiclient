@@ -216,5 +216,13 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Audit_logs_viewer,
         #pragma warning restore CS1591
+        [EnumMember(Value = "incident_alerts_link")]
+        #pragma warning disable CS1591
+        Incident_alerts_link,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "post_incident_tasks_editor")]
+        #pragma warning disable CS1591
+        Post_incident_tasks_editor,
+        #pragma warning restore CS1591
     }
 }
