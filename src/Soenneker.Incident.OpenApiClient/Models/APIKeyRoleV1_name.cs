@@ -223,5 +223,13 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Post_incident_tasks_editor,
         #pragma warning restore CS1591
+        [EnumMember(Value = "read_connector_tools_use")]
+        #pragma warning disable CS1591
+        Read_connector_tools_use,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connector_tools_use")]
+        #pragma warning disable CS1591
+        Connector_tools_use,
+        #pragma warning restore CS1591
     }
 }
