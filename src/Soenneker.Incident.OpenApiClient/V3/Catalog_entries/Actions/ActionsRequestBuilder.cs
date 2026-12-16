@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_archive;
 using Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_update;
+using Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_upsert;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions
         public global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_update.Bulk_updateRequestBuilder Bulk_update
         {
             get => new global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_update.Bulk_updateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The bulk_upsert property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_upsert.Bulk_upsertRequestBuilder Bulk_upsert
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.Bulk_upsert.Bulk_upsertRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Incident.OpenApiClient.V3.Catalog_entries.Actions.ActionsRequestBuilder"/> and sets the default values.
