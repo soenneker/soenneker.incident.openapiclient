@@ -79,6 +79,10 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Enter_post_incident_flow,
         #pragma warning restore CS1591
+        [EnumMember(Value = "create_retro_incident_channel")]
+        #pragma warning disable CS1591
+        Create_retro_incident_channel,
+        #pragma warning restore CS1591
         [EnumMember(Value = "investigation_feedback")]
         #pragma warning disable CS1591
         Investigation_feedback,

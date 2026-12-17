@@ -115340,6 +115340,7 @@
               "slack_channel",
               "announce_retro_incident",
               "enter_post_incident_flow",
+              "create_retro_incident_channel",
               "investigation_feedback"
             ],
             "example": "name",
@@ -115573,6 +115574,7 @@
               "slack_channel",
               "announce_retro_incident",
               "enter_post_incident_flow",
+              "create_retro_incident_channel",
               "investigation_feedback"
             ],
             "example": "name",
@@ -268197,10 +268199,10 @@
         "x-docs-group-name": "Team Grouping Preferences V3",
         "x-docs-resource-type": "TeamGroupingPreferenceV3",
         "x-mint": {
-          "content": "🔑 Requires the `alert_routes.view` scope."
+          "content": "🔑 Requires the `alert_rules.view` scope."
         },
         "x-rbac-scopes": [
-          "alert_routes.view"
+          "alert_rules.view"
         ]
       },
       "post": {
@@ -268800,10 +268802,10 @@
         "x-docs-group-name": "Team Grouping Preferences V3",
         "x-docs-resource-type": "TeamGroupingPreferenceV3",
         "x-mint": {
-          "content": "🔑 Requires the `alert_routes.view` scope."
+          "content": "🔑 Requires the `alert_rules.view` scope."
         },
         "x-rbac-scopes": [
-          "alert_routes.view"
+          "alert_rules.view"
         ]
       },
       "put": {
