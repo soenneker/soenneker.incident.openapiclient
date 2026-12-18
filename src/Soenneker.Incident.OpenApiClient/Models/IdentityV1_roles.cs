@@ -231,5 +231,9 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Connector_tools_use,
         #pragma warning restore CS1591
+        [EnumMember(Value = "code_viewer")]
+        #pragma warning disable CS1591
+        Code_viewer,
+        #pragma warning restore CS1591
     }
 }
