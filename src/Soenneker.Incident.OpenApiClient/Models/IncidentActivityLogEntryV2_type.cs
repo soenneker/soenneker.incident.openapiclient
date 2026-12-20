@@ -219,6 +219,10 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Microsoft_teams_announcement_reply,
         #pragma warning restore CS1591
+        [EnumMember(Value = "slack_declare_thread_message")]
+        #pragma warning disable CS1591
+        Slack_declare_thread_message,
+        #pragma warning restore CS1591
         [EnumMember(Value = "incident_call_transcript_message")]
         #pragma warning disable CS1591
         Incident_call_transcript_message,
