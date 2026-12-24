@@ -16,6 +16,10 @@ namespace Soenneker.Incident.OpenApiClient.Models
         #pragma warning disable CS1591
         Access_group,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent_principal")]
+        #pragma warning disable CS1591
+        Agent_principal,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alert_grouping_preference")]
         #pragma warning disable CS1591
         Alert_grouping_preference,
