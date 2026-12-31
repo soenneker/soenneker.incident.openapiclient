@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Incident.OpenApiClient.Models;
+using Soenneker.Incident.OpenApiClient.V2.Status_page_incidents.Item.Actions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Incident.OpenApiClient.V2.Status_page_incidents.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithStatus_page_incident_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The actions property</summary>
+        public global::Soenneker.Incident.OpenApiClient.V2.Status_page_incidents.Item.Actions.ActionsRequestBuilder Actions
+        {
+            get => new global::Soenneker.Incident.OpenApiClient.V2.Status_page_incidents.Item.Actions.ActionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Incident.OpenApiClient.V2.Status_page_incidents.Item.WithStatus_page_incident_ItemRequestBuilder"/> and sets the default values.
         /// </summary>
